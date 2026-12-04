@@ -126,7 +126,6 @@
 <div id="grid" class="grid"></div>
 
 <script>
-var AUTH = 'Basic ' + btoa('fda28ed1:8ae477dc');
 var DOMAIN = 'dccb.stays.net';
 var offset = 0;
 
@@ -167,7 +166,7 @@ async function get(url) {
   var px=['https://stays-proxy.kazacapixaba.com.br'+url.replace('https://dccb.stays.net','')];
   for(var i=0;i<px.length;i++){
     try{
-      var r=await fetch(px[i],{headers:{'Authorization':AUTH}});
+      var r=await fetch(px[i]);
       if(!r.ok) continue;
       var d=await r.json();
       return Array.isArray(d)?d:[];
@@ -281,6 +280,6 @@ setInterval(clk,1000);
 loadData();
 setInterval(loadData,30*60*1000);
 </script>
-<div style="position:fixed;bottom:4px;right:8px;font-size:10px;color:#444;z-index:9999;">v3.2</div>
+<div style="position:fixed;bottom:4px;right:8px;font-size:10px;color:#444;z-index:9999;">v3.3</div>
 </body>
 </html>
